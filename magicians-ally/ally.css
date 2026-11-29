@@ -1,18 +1,54 @@
-/* Magician's Ally: carta boca abajo con borde brillante, solo CSS (sin imagen). */
-.ally-hero .badge { margin-top: 18px; }
-.ally-card {
-  display: block; width: min(250px, 56vw); height: auto; margin: 0 auto;
-  filter: drop-shadow(0 0 22px rgba(201,162,75,.35));
-  animation: ally-glow 4.5s ease-in-out infinite;
+/* Magician's Ally: estilo déco (carta dorada con estrella). Todo alineado a la izquierda sobre el borde del contenedor. */
+
+/* Hero: la escena de la mano es el fondo; el texto ocupa el lado izquierdo libre de la imagen. */
+.home .hero.ally-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas: "hero";
+  align-items: center;
+  justify-items: start;
+  text-align: left;
+  padding-block: 8px 24px;
 }
-@keyframes ally-glow { 50% { filter: drop-shadow(0 0 34px rgba(201,162,75,.6)); } }
-@media (prefers-reduced-motion: reduce) { .ally-card { animation: none; } }
-.ally-banner { margin: 8px 0 0; }
-.ally-banner img { display: block; width: 100%; max-height: 360px; object-fit: cover; object-position: 70% 50%; border-radius: 6px; -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent); }
+.ally-hero .ally-scene {
+  grid-area: hero;
+  display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+          mask-image: linear-gradient(to bottom, #000 72%, transparent);
+}
+.ally-hero .ally-hero-text { grid-area: hero; position: relative; z-index: 1; max-width: 46%; }
+.home .hero.ally-hero h1 { margin-inline: 0; max-width: none; }
+.home .hero.ally-hero .lede { margin-inline: 0; }
+.ally-hero .badge { margin-top: 22px; margin-bottom: 0; }
+
+@media (max-width: 760px) {
+  .home .hero.ally-hero { grid-template-areas: "img" "txt"; }
+  .ally-hero .ally-scene { grid-area: img; width: 118%; max-width: none; margin-left: -18%; }
+  .ally-hero .ally-hero-text { grid-area: txt; max-width: none; margin-top: -12%; }
+}
+
+/* Historia */
+.ally-story { max-width: 640px; border-left: 1px solid var(--line); padding-left: 28px; }
+.ally-story p:not(.eyebrow) { font-size: 1.15em; line-height: 1.6; margin: 0 0 14px; }
+
+/* Qué es */
 .ally-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
 .ally-split img { width: 100%; height: auto; }
 @media (max-width: 760px) { .ally-split { grid-template-columns: 1fr; } }
-.ally-story { max-width: 640px; }
-.ally-story p:not(.eyebrow) { font-size: 1.15em; line-height: 1.6; margin: 0 0 14px; }
-/* Mini carta para la tarjeta de la portada del estudio */
+
+/* Beneficios en 2 × 2 */
+.pr.ally-pr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .pr.ally-pr { grid-template-columns: 1fr; } }
+
+/* Novedades: franja con la carta mini */
+.ally-news {
+  display: flex; align-items: center; gap: 28px;
+  margin-block: 24px 56px; padding: 32px 36px;
+  border: 1px solid var(--line); background: var(--ink2);
+}
+.ally-news .ally-mini { width: 72px; margin: 0; flex: none; }
+.ally-news .lede { margin: 6px 0 0; }
+@media (max-width: 640px) { .ally-news { flex-direction: column; align-items: flex-start; padding: 26px; } }
+
+/* Mini carta (también en la portada del estudio y en juegos) */
 .ally-mini { display: block; width: 58px; height: auto; margin: 12px 0; filter: drop-shadow(0 0 10px rgba(201,162,75,.35)); }
